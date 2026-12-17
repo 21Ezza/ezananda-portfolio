@@ -151,7 +151,7 @@ a "missing file" card icon, and the contact form (block `api.emailjs.com` in Dev
 ## Known facts (do not "fix" these)
 
 - Overlapping "Present" dates across Mekari / Digilogik are real (freelance + full-time overlap).
-- Both PT Javan Cipta Solusi entries are correct: an internship (Jul–Aug 2023) that became a contract role
+- Both PT Javan Cipta Solusi entries are correct: an internship (Jun–Aug 2023) that became a contract role
   (Sep 2023 – Jan 2025). Two separate timeline cards, contract listed above intern.
 - Mekari Qontak appears twice on purpose: as the current job in Experience, and as a project card
   (`#projects`, first card) describing the Chatpanel product. Both are owner-supplied and factual.
