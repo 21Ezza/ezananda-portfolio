@@ -8,3 +8,7 @@ node_modules/
 
 # Uncompressed image originals (kept locally only — compressed versions are committed)
 _originals/
+
+# AI assistant notes (kept locally only)
+CLAUDE.md
+.claude/
