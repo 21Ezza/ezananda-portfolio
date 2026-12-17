@@ -913,8 +913,9 @@ body {
 
 .contact-list li {
     margin-bottom: 15px;
-    display: block;
-    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    letter-spacing: .5px;
 }
 
 .contact-list i {
@@ -950,7 +951,7 @@ body {
     border-radius: 50%;
     font-size: 20px;
     color: var(--accent);
-    margin: 0 10px;
+    margin: 0 16px 0 0;
 }
 
 .contact-icons i:hover {
@@ -969,12 +970,25 @@ body {
     outline: none;
     width: 90%;
     padding: 18px;
-    background: #555557;
+    background: var(--surface);
+    border: 1px solid #3a3a3a;
     color: var(--text);
     font-size: 1rem;
     font-weight: 600;
     margin-bottom: 0.5rem;
     border-radius: 0.5rem;
+    transition: border-color .2s;
+}
+
+.contact-form form input:focus,
+.contact-form form textarea:focus {
+    border-color: var(--accent);
+}
+
+.contact-form form input::placeholder,
+.contact-form form textarea::placeholder {
+    color: var(--text-muted);
+    font-weight: 400;
 }
 
 .contact-form textarea {
@@ -989,6 +1003,7 @@ body {
     border: none;
     cursor: pointer;
     font-size: 18px;
+    border-radius: 0.5rem;
     color: var(--on-accent);
     letter-spacing: 1px;
     text-decoration: none;
