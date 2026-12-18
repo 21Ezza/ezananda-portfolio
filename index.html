@@ -187,12 +187,16 @@
                                 </div>
                             </header>
                             <ul class="timeline-points">
-                                <li>QA automation for a cloud hotel property management system.</li>
-                                <li>Wrote 670+ Playwright and TypeScript E2E tests across the host app, the Agent
+                                <li>Automated 670+ E2E test cases across 76 Playwright and TypeScript spec files for a cloud
+                                    hotel property management system, including a full Stock Management module.</li>
+                                <li>Delivered 91 pull requests across 3 test automation repos: the host app, the Agent
                                     Portal, and the Direct Booking site.</li>
-                                <li>Refocused the smoke suite on the critical flows.</li>
-                                <li>Added CI safeguards on GitHub Actions: data health checks, test-data cleanup,
-                                    rate-limit retry, and a rerun-failed workflow.</li>
+                                <li>Cut the smoke suite from 551 to 167 critical-path cases and removed 411 fixed
+                                    sleeps, for shorter and more stable CI runs.</li>
+                                <li>Added CI safeguards on GitHub Actions: pre-run data health checks, automatic
+                                    test-data cleanup, rate-limit retry, and a rerun-failed workflow.</li>
+                                <li>Moved serial test chains to parallel runs, and set up priority-based tagging,
+                                    known-bug conventions, and a PR review checklist.</li>
                             </ul>
                             <ul class="timeline-tags">
                                 <li>Playwright</li>
