@@ -177,6 +177,38 @@ window.addEventListener(
 );
 updateOnScroll();
 
+/* ---------- Animated scroll for in-page links (nav, logo, back-to-top) ----------
+   CSS scroll-behavior is switched off when the OS asks for reduced motion, so the
+   nav jump was instant on some Macs. This eases the page to the section instead. */
+
+const HEADER_OFFSET = 90; // matches section[id] { scroll-margin-top } in style.css
+const SCROLL_MS = 800;
+const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+function animateScrollTo(targetY) {
+    const startY = window.scrollY;
+    const distance = targetY - startY;
+    const startTime = performance.now();
+    function step(now) {
+        const progress = Math.min((now - startTime) / SCROLL_MS, 1);
+        window.scrollTo({ top: startY + distance * easeInOutCubic(progress), behavior: "instant" });
+        if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+}
+
+document.querySelectorAll(".navbar a[href^='#'], a.logo[href^='#'], a.top[href^='#']").forEach((link) => {
+    link.addEventListener("click", (event) => {
+        const target = document.querySelector(link.hash);
+        if (!target) return;
+        event.preventDefault();
+        const offset = link.hash === "#home" ? 0 : HEADER_OFFSET;
+        const targetY = Math.max(target.getBoundingClientRect().top + window.scrollY - offset, 0);
+        animateScrollTo(targetY);
+        history.pushState(null, "", link.hash);
+    });
+});
+
 /* ---------- Contact form (EmailJS), with inline status instead of alert() ---------- */
 
 const EMAILJS_PUBLIC_KEY = "TqdISMygqylwOV_me";
