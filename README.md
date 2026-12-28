@@ -19,7 +19,11 @@ index.html          the whole site (single page)
 Assets/
   style.css         single stylesheet, organized with a table of contents + CSS custom properties
   main.js           interactions: modals, lazy galleries, lightbox, scroll-spy, contact form
+  visitor-map.js    counts visits and draws the map above the footer
+  world.svg         the map
   Images/           compressed, web-sized images (see "Images" below)
+bug-hunt/           Buggy Mart, a "find the bug" game with 10 bugs (?fixed=1 switches them off)
+tests/              Playwright tests for the game and the map
 CLAUDE.md           orientation guide for AI coding assistants
 .gitignore
 ```
@@ -35,6 +39,19 @@ npx http-server -p 8080
 ```
 
 Then open the printed URL. (Opening `index.html` straight from disk also works.)
+
+## Test
+
+Node is only needed for the tests. The site itself has no build step.
+
+```
+npm install
+npx playwright install chromium
+npm test
+```
+
+The 10 bug tests run twice: they pass on the fixed shop, and are expected to fail on the buggy one.
+GitHub Actions runs the same tests on every pull request and every push to `main`.
 
 ## Validate
 
@@ -56,6 +73,12 @@ npx sharp-cli resize 1200 -i screenshot.png -o Assets/Images/ --format jpeg --qu
 
 > Note: git *history* still contains the old full-size images (~40 MB), so fresh clones are heavier than
 > the working tree. Rewriting history (`git filter-repo`) would fix this but changes all commit hashes.
+
+## Visitor map
+
+`Assets/visitor-map.js` sends one hit per page view to a small Cloudflare Worker, which stores only the
+country, day, page and counts. It uses no cookies and stores no IP addresses. Visits are counted only on
+the live site, and the map stays hidden until people from 5 countries have visited.
 
 ## Contact form
 
