@@ -1,0 +1,12 @@
+{
+  "name": "ezananda-portfolio",
+  "private": true,
+  "description": "Test tooling only. The site itself needs no build step.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "http-server": "^14.1.1"
+  }
+}

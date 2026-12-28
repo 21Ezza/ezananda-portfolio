@@ -33,6 +33,7 @@
         integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS"
         crossorigin="anonymous"></script>
     <script src="./Assets/main.js" defer></script>
+    <script src="./Assets/visitor-map.js" defer></script>
 </head>
 
 <body>
@@ -461,6 +462,21 @@
                 <h2>My <span>Projects</span></h2>
 
                 <div class="serv-container">
+                    <div class="row">
+                        <img src="./Assets/Images/buggy-mart.jpg" alt="Buggy Mart, a small brick shop at night" loading="lazy">
+                        <div class="layer">
+                            <h5>My QA Work</h5>
+                            <p>Built the shop, its 10 bugs, the bug reports, and the Playwright tests that catch every one.</p>
+                            <a href="./bug-hunt/index.html" aria-label="Play Buggy Mart">
+                                <i class="bx bxs-send accent-icon"></i></a>
+                            <span class="layer-hint">Click the icon to play</span>
+                        </div>
+                        <div class="center-text">
+                            <h3 class="project-title">Buggy Mart: Find the Bug</h3>
+                            <p class="project-summary">A playable online shop with 10 hidden bugs. Can you find them all?</p>
+                        </div>
+                    </div>
+
                     <div class="row">
                         <img src="./Assets/Images/automation_testing.png" alt="API testing illustration"
                             loading="lazy">
@@ -917,6 +933,15 @@
                 <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
             </form>
         </div>
+    </section>
+
+    <!-- ============================ VISITOR MAP ============================= -->
+    <!-- Stays hidden until people from 5 countries have visited (see Assets/visitor-map.js). -->
+    <section class="visitor-map" id="visitor-map" aria-labelledby="visitor-map-title" hidden>
+        <h2 id="visitor-map-title">Visitors</h2>
+        <div class="visitor-map-drawing"></div>
+        <ul class="visitor-map-top"></ul>
+        <p class="visitor-map-tip" aria-hidden="true" hidden></p>
     </section>
 
     <footer class="last-text">

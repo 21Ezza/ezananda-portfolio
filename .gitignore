@@ -5,6 +5,8 @@ desktop.ini
 
 # Dev tooling (never part of the deployed site)
 node_modules/
+playwright-report/
+test-results/
 
 # Uncompressed image originals (kept locally only — compressed versions are committed)
 _originals/

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buggy Mart | Find the bug, by Eza Nanda</title>
+    <meta name="description"
+        content="A tiny online shop with 10 hidden bugs. Find them, then read the bug report and the Playwright test that catches each one.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Poppins:wght@400;600;700&amp;display=swap">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./bugs.js" defer></script>
+    <script src="./shop.js" defer></script>
+    <script src="./game.js" defer></script>
+</head>
+
+<body>
+    <header class="top">
+        <a class="back" href="../index.html#projects">Back to portfolio</a>
+        <span class="by">A testing game by Eza Nanda</span>
+    </header>
+
+    <main>
+        <!-- Start screen -->
+        <section id="intro" class="intro" hidden>
+            <div class="intro-text">
+                <h1>This shop has 10 bugs. Can you find them all?</h1>
+                <p>Shop like a normal customer. When something looks wrong, click <strong>Report bug</strong> and then
+                    the part that is broken.</p>
+                <p>Every bug you find turns on a light upstairs, and opens my bug report with the Playwright test that
+                    catches it.</p>
+                <div class="actions">
+                    <button type="button" id="start" class="btn btn-accent">Enter the shop</button>
+                    <button type="button" id="answers" class="btn btn-ghost">Show me the answers</button>
+                </div>
+                <p id="lights" class="lights"></p>
+            </div>
+            <div id="intro-street" class="street-box">
+                <svg id="street" class="street" viewBox="0 0 620 720" role="img" aria-labelledby="street-title">
+                    <title id="street-title">Buggy Mart at night</title>
+                    <defs>
+                        <g id="ladybug">
+                            <ellipse cy="4" rx="15" ry="18" fill="#e5484d"/><circle cy="-16" r="9" fill="#1b1d22"/>
+                            <path d="M0-10v32M-14-2l-10-6M-15 6h-11M-13 14l-9 7M14-2l10-6M15 6h11M13 14l9 7M-4-24l-6-8M4-24l6-8" stroke="#1b1d22" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <circle cx="-6" cy="2" r="3" fill="#1b1d22"/><circle cx="6" cy="10" r="3" fill="#1b1d22"/>
+                        </g>
+                    </defs>
+                    <rect x="28" y="36" width="564" height="22" rx="3" fill="#f3e3cf"/>
+                    <rect x="40" y="56" width="540" height="610" fill="#b9543a"/>
+                    <!-- One window for each bug, in the order of bugs.js -->
+                    <g class="window" transform="translate(76 84)">
+                        <rect width="72" height="78" rx="4"/><path class="bars" d="M36 3v72M3 39h66"/><use href="#ladybug" x="36" y="42"/>
+                    </g>
+                    <g class="window" transform="translate(174 84)">
+                        <rect width="72" height="78" rx="4"/><path class="bars" d="M36 3v72M3 39h66"/><use href="#ladybug" x="36" y="42"/>
+                    </g>
+                    <g class="window" transform="translate(272 84)">
+                        <rect width="72" height="78" rx="4"/><path class="bars" d="M36 3v72M3 39h66"/><use href="#ladybug" x="36" y="42"/>
+                    </g>
+                    <g class="window" transform="translate(370 84)">
+                        <rect width="72" height="78" rx="4"/><path class="bars" d="M36 3v72M3 39h66"/><use href="#ladybug" x="36" y="42"/>
+                    </g>
+                    <g class="window" transform="translate(468 84)">
+                        <rect width="72" height="78" rx="4"/><path class="bars" d="M36 3v72M3 39h66"/><use href="#ladybug" x="36" y="42"/>
+                    </g>
+                    <g class="window" transform="translate(76 188)">
+                        <rect width="72" height="78" rx="4"/><path class="bars" d="M36 3v72M3 39h66"/><use href="#ladybug" x="36" y="42"/>
+                    </g>
+                    <g class="window" transform="translate(174 188)">
+                        <rect width="72" height="78" rx="4"/><path class="bars" d="M36 3v72M3 39h66"/><use href="#ladybug" x="36" y="42"/>
+                    </g>
+                    <g class="window" transform="translate(272 188)">
+                        <rect width="72" height="78" rx="4"/><path class="bars" d="M36 3v72M3 39h66"/><use href="#ladybug" x="36" y="42"/>
+                    </g>
+                    <g class="window" transform="translate(370 188)">
+                        <rect width="72" height="78" rx="4"/><path class="bars" d="M36 3v72M3 39h66"/><use href="#ladybug" x="36" y="42"/>
+                    </g>
+                    <g class="window" transform="translate(468 188)">
+                        <rect width="72" height="78" rx="4"/><path class="bars" d="M36 3v72M3 39h66"/><use href="#ladybug" x="36" y="42"/>
+                    </g>
+                    <rect x="40" y="290" width="540" height="64" fill="#1d1a22"/>
+                    <text x="310" y="338" text-anchor="middle" font-weight="700" font-size="46" fill="#fff">Buggy Mart</text>
+                    <rect x="60" y="400" width="320" height="236" fill="#fff1c9"/>
+                    <path d="M60 536h320" stroke="#8a5a34" stroke-width="8"/>
+                    <g transform="translate(72 436) scale(1.4)"><path d="M66 28h7a10 10 0 0 1 0 22h-7" fill="none" stroke="#1f6f5c" stroke-width="6"/><path d="M26 16h42v36a10 10 0 0 1-10 10H36a10 10 0 0 1-10-10z" fill="#2f9e83"/><path d="M36 30h22M36 39h15" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>
+                    <g transform="translate(220 436) scale(1.4)"><rect x="8" y="20" width="80" height="36" rx="6" fill="#3b4256"/><path d="M16 30h64M16 38h64" stroke="#e9ecf5" stroke-width="5" stroke-dasharray="6 3"/><path d="M30 47h36" stroke="#e5484d" stroke-width="5"/></g>
+                    <g transform="translate(72 536) scale(1.4)"><path d="M14 40c8 4 16 4 22 0 8-4 16-2 24-2h14c6 0 8-4 8-8 4 18-6 34-28 34H40c-16 0-26-8-26-24z" fill="#ffc531"/><circle cx="36" cy="26" r="15" fill="#ffc531"/><path d="M22 27 10 31l12 5z" fill="#f2762e"/><circle cx="32" cy="22" r="2.6" fill="#222"/></g>
+                    <g transform="translate(220 536) scale(1.4)"><rect x="34" y="26" width="28" height="40" rx="5" fill="#e5484d"/><rect x="40" y="12" width="16" height="14" rx="3" fill="#8b2226"/><path d="M36 16 24 10M36 19H22M36 22l-12 6" stroke="#8a93a8" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="46" r="8" fill="#fff"/><path d="m43 41 10 10" stroke="#e5484d" stroke-width="3"/></g>
+                    <rect x="60" y="400" width="320" height="236" fill="none" stroke="#1d1a22" stroke-width="8"/>
+                    <rect x="414" y="410" width="136" height="256" fill="#1d1a22"/>
+                    <rect x="428" y="424" width="108" height="150" fill="#ffe49a"/>
+                    <rect x="438" y="468" width="88" height="46" rx="6" fill="#d5363b"/>
+                    <text x="482" y="499" text-anchor="middle" font-weight="600" font-size="24" fill="#fff">Open</text>
+                    <circle cx="530" cy="604" r="7" fill="#ffd666"/>
+                    <path d="M40 352h54v44a27 24 0 0 1-54 0z" fill="#d5363b"/>
+                    <path d="M94 352h54v44a27 24 0 0 1-54 0z" fill="#fff"/>
+                    <path d="M148 352h54v44a27 24 0 0 1-54 0z" fill="#d5363b"/>
+                    <path d="M202 352h54v44a27 24 0 0 1-54 0z" fill="#fff"/>
+                    <path d="M256 352h54v44a27 24 0 0 1-54 0z" fill="#d5363b"/>
+                    <path d="M310 352h54v44a27 24 0 0 1-54 0z" fill="#fff"/>
+                    <path d="M364 352h54v44a27 24 0 0 1-54 0z" fill="#d5363b"/>
+                    <path d="M418 352h54v44a27 24 0 0 1-54 0z" fill="#fff"/>
+                    <path d="M472 352h54v44a27 24 0 0 1-54 0z" fill="#d5363b"/>
+                    <path d="M526 352h54v44a27 24 0 0 1-54 0z" fill="#fff"/>
+                    <path d="M0 666h620v54H0z" fill="#06252d"/>
+                    <path d="M414 666h136l40 54H374z" fill="#ffd666" opacity=".28"/>
+                </svg>
+            </div>
+        </section>
+
+        <p id="fixed-note" class="fixed-note" hidden>This is the fixed version: all 10 bugs are switched off.
+            <a href="./index.html">Play the buggy version</a></p>
+
+        <!-- Dashboard: progress bar, shop, bugs found and latest report -->
+        <section id="hud" class="hud" aria-label="Game progress" hidden>
+            <h1 class="hud-title">Buggy Mart <span>test run</span></h1>
+            <div class="progress">
+                <progress id="progress" max="10" value="0" aria-labelledby="progress-text"></progress>
+                <span id="progress-text"></span>
+            </div>
+            <p class="timer"><span class="sr-only">Time played: </span><span id="timer" data-testid="timer">0:00</span></p>
+            <div class="hud-actions">
+                <button type="button" id="report" class="btn btn-accent" aria-pressed="false">Report bug</button>
+                <button type="button" id="hint" class="btn btn-ghost" hidden>Hint</button>
+                <button type="button" id="finish" class="btn btn-ghost">Finish</button>
+            </div>
+            <p id="message" class="message" role="status" data-testid="message"></p>
+        </section>
+
+        <div id="board" class="board" hidden>
+            <!-- The shop -->
+            <div id="shop" class="shop">
+                <div class="browser" aria-hidden="true"><i></i><i></i><span>buggy-mart.test</span></div>
+                <div class="awning" aria-hidden="true"></div>
+                <div class="shop-head">
+                    <h2 class="shop-name" data-spot="shop-name">Buggy Mart</h2>
+                    <p class="cart-link" data-spot="badge">Cart
+                        <span id="badge" class="badge" data-testid="cart-badge">0</span></p>
+                </div>
+
+                <div class="shop-body">
+                    <section aria-labelledby="products-title">
+                        <div class="row-head">
+                            <h3 id="products-title">Products</h3>
+                            <label class="sort" data-spot="sort">Sort by
+                                <select id="sort" data-testid="sort">
+                                    <option value="featured">Featured</option>
+                                    <option value="price-asc">Price: low to high</option>
+                                    <option value="name-asc">Name: A to Z</option>
+                                </select>
+                            </label>
+                        </div>
+                        <ul id="products" class="products"></ul>
+                    </section>
+
+                    <section class="cart" aria-labelledby="cart-title">
+                        <h3 id="cart-title">Your cart</h3>
+                        <p id="cart-empty" class="muted">Your cart is empty. Add a product to begin.</p>
+                        <ul id="cart-items" class="cart-items"></ul>
+
+                        <div id="cart-details" hidden>
+                            <form id="discount-form" class="discount" data-spot="discount">
+                                <label for="code">Discount code</label>
+                                <div class="field-row">
+                                    <input id="code" type="text" autocomplete="off" placeholder="Try QA10">
+                                    <button type="submit" class="shop-btn shop-btn-plain">Apply</button>
+                                </div>
+                                <p class="muted">QA10 takes 10% off. One use per order.</p>
+                                <p id="code-message" class="note" role="status" data-testid="code-message"></p>
+                            </form>
+
+                            <dl class="totals">
+                                <div data-spot="subtotal"><dt>Subtotal</dt><dd id="subtotal" data-testid="subtotal"></dd></div>
+                                <div id="discount-row" data-spot="discount"><dt>Discount</dt><dd id="discount" data-testid="discount"></dd></div>
+                                <div data-spot="shipping"><dt>Shipping <small>(free when the subtotal is $50.00 or more)</small></dt>
+                                    <dd id="shipping" data-testid="shipping"></dd></div>
+                                <div class="total" data-spot="total"><dt>Total</dt><dd id="total" data-testid="total"></dd></div>
+                            </dl>
+
+                            <button type="button" id="checkout-button" class="shop-btn shop-btn-main"
+                                data-spot="checkout-button" data-testid="checkout-button"></button>
+                        </div>
+
+                        <form id="checkout" class="checkout" novalidate hidden>
+                            <h3>Your details</h3>
+                            <div data-spot="name-field">
+                                <label for="name">Name</label>
+                                <input id="name" type="text" autocomplete="off">
+                                <p id="name-error" class="error" data-testid="name-error" hidden>Enter your name.</p>
+                            </div>
+                            <div data-spot="email-field">
+                                <label for="email">Email</label>
+                                <input id="email" type="email" autocomplete="off">
+                                <p id="email-error" class="error" data-testid="email-error" hidden>Enter a valid email address.</p>
+                            </div>
+                            <p class="muted">It's a game: use made-up details. Nothing is sent or saved.</p>
+                            <button type="submit" id="place-order" class="shop-btn shop-btn-main" data-spot="place-order">Place order</button>
+                        </form>
+
+                        <div id="orders-block" data-spot="orders" hidden>
+                            <p id="order-status" class="note" role="status" data-testid="order-status"></p>
+                            <ul id="orders" class="orders"></ul>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <aside id="side" class="panel" aria-label="Your bugs">
+                <h2>Bugs found</h2>
+                <div id="bug-list" class="bug-list"></div>
+                <h2>Latest bug report</h2>
+                <div id="latest-body"></div>
+                <div class="stuck">
+                    <h3>Stuck?</h3>
+                    <p id="stuck-text"></p>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Results -->
+        <section id="results" class="results" hidden>
+            <div class="results-top">
+                <div>
+                    <h2 id="results-title" tabindex="-1">Results</h2>
+                    <p id="results-text"></p>
+                    <div class="actions">
+                        <a class="btn btn-accent" target="_blank" rel="noopener noreferrer"
+                            href="https://www.linkedin.com/in/eza-nanda/">LinkedIn</a>
+                        <a class="btn btn-ghost" target="_blank" rel="noopener noreferrer"
+                            href="https://github.com/21Ezza/ezananda-portfolio/blob/main/tests/bug-hunt.spec.ts">Test code on GitHub</a>
+                        <button type="button" id="resume" class="btn btn-ghost">Keep looking</button>
+                        <button type="button" id="restart" class="btn btn-ghost">Start over</button>
+                    </div>
+                </div>
+                <div id="results-street" class="street-box"></div>
+            </div>
+            <div id="results-list" class="results-list"></div>
+        </section>
+    </main>
+
+    <!-- "What is wrong here?" -->
+    <dialog id="pick" class="dialog" aria-labelledby="pick-title">
+        <h2 id="pick-title">What is wrong here?</h2>
+        <div id="pick-options" class="pick-options"></div>
+        <button type="button" class="btn btn-ghost" data-close>Cancel</button>
+    </dialog>
+
+    <!-- Bug report card -->
+    <dialog id="card" class="dialog dialog-wide" aria-labelledby="card-title">
+        <h2 id="card-title">Bug report</h2>
+        <div id="card-body"></div>
+        <button type="button" class="btn btn-accent" data-close>Close report</button>
+    </dialog>
+</body>
+
+</html>

@@ -13,6 +13,7 @@
      08 · Projects
      09 · Two-column cards (certificates & courses)
      10 · Contact
+     10b · Visitor map
      11 · Footer & back-to-top
      12 · Modals, galleries & lightbox
      13 · Animations
@@ -1028,6 +1029,66 @@ body {
     margin-top: 12px;
     color: var(--accent);
     font-weight: 600;
+}
+
+/* ============================ 10b · Visitor map =========================== */
+
+.visitor-map {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 20px 10px;
+    text-align: center;
+}
+
+.visitor-map h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.visitor-map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.visitor-map path {
+    fill: #2b3138;
+    stroke: var(--bg);
+    stroke-width: .6;
+}
+
+.visitor-map path.visited {
+    fill: var(--accent);
+}
+
+.visitor-map path:hover {
+    stroke: var(--text);
+}
+
+.visitor-map-top {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px;
+    margin-top: 16px;
+    font-weight: 400;
+}
+
+.visitor-map-top b {
+    color: var(--accent);
+}
+
+.visitor-map-tip {
+    position: absolute;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: var(--text);
+    color: var(--on-accent);
+    font-size: 14px;
+    white-space: nowrap;
+    pointer-events: none;
 }
 
 /* ======================= 11 · Footer & back-to-top ======================== */
