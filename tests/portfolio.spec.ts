@@ -31,3 +31,20 @@ test("the Buggy Mart card opens the game", async ({ page }) => {
     await page.getByRole("link", { name: "Play Buggy Mart" }).click();
     await expect(page.getByRole("button", { name: "Enter the shop" })).toBeVisible();
 });
+
+for (const path of ["", "bug-hunt/index.html"]) {
+    test(`a visit to /${path} on the live site is counted once`, async ({ page, baseURL }) => {
+        const hits: unknown[] = [];
+        // Serve the local files under the live address, because only live visits are counted
+        await page.route("https://21ezza.github.io/ezananda-portfolio/**", async (route) => {
+            const file = new URL(route.request().url()).pathname.replace("/ezananda-portfolio/", "/");
+            await route.fulfill({ response: await route.fetch({ url: `${baseURL}${file}` }) });
+        });
+        await page.route("https://portfolio-tracker.*/**", (route) => {
+            if (route.request().url().endsWith("/hit")) hits.push(route.request().postDataJSON());
+            return route.fulfill({ json: { countries: [] }, headers: { "Access-Control-Allow-Origin": "*" } });
+        });
+        await page.goto(`https://21ezza.github.io/ezananda-portfolio/${path}`);
+        await expect.poll(() => hits).toEqual([{ path: `/ezananda-portfolio/${path}`, event: "view", isNew: true }]);
+    });
+}
