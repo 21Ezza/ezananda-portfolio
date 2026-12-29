@@ -8,22 +8,25 @@
 
     /* ---------- Count the visit (one visitor per browser per day) ---------- */
 
-    function send(event) {
+    async function send(event) {
         if (location.hostname !== LIVE_HOST) return; // never count local or test visits
         const today = new Date().toISOString().slice(0, 10);
-        const key = `visit-${event}`;
+        const key = `visited-${event}`;
         let isNew = true;
         try {
             isNew = localStorage.getItem(key) !== today;
-            localStorage.setItem(key, today);
         } catch { /* storage blocked: count it as a new visitor */ }
-        // keepalive lets the request finish when the visitor leaves the page right away
-        fetch(`${API}/hit`, {
-            method: "POST",
-            body: JSON.stringify({ path: location.pathname, event, isNew }),
-            keepalive: true,
-            credentials: "omit",
-        }).catch(() => { /* offline or blocked: skip this visit */ });
+        try {
+            // keepalive lets the request finish when the visitor leaves the page right away
+            const saved = await fetch(`${API}/hit`, {
+                method: "POST",
+                body: JSON.stringify({ path: location.pathname, event, isNew }),
+                keepalive: true,
+                credentials: "omit",
+            });
+            // Remember the visitor only once the visit is saved, so a failed try can count later
+            if (saved.ok) localStorage.setItem(key, today);
+        } catch { /* offline or blocked: skip this visit */ }
     }
 
     send("view");
