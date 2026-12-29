@@ -19,11 +19,12 @@ index.html          the whole site (single page)
 Assets/
   style.css         single stylesheet, organized with a table of contents + CSS custom properties
   main.js           interactions: modals, lazy galleries, lightbox, scroll-spy, contact form
-  visitor-map.js    counts visits and draws the map above the footer
+  visitor-map.js    counts visits, shows the visitor link and draws the map
   world.svg         the map
   Images/           compressed, web-sized images (see "Images" below)
 bug-hunt/           Buggy Mart, a "find the bug" game with 10 bugs (?fixed=1 switches them off)
-tests/              Playwright tests for the game and the map
+visitors/           the visitor page: world map, totals and countries
+tests/              Playwright tests for the game, the visitor page and the counter
 CLAUDE.md           orientation guide for AI coding assistants
 .gitignore
 ```
@@ -78,7 +79,7 @@ npx sharp-cli resize 1200 -i screenshot.png -o Assets/Images/ --format jpeg --qu
 
 `Assets/visitor-map.js` sends one hit per page view to a small Cloudflare Worker, which stores only the
 country, day, page and counts. It uses no cookies and stores no IP addresses. Visits are counted only on
-the live site, and the map stays hidden until there is a visitor to show.
+the live site. The portfolio shows a small link above the footer, and `visitors/` shows the map.
 
 ## Contact form
 

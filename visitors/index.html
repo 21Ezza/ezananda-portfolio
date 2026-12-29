@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitors | Eza Nanda</title>
+    <meta name="description" content="Where the visitors of Eza Nanda's portfolio come from, on a world map.">
+    <meta name="theme-color" content="#000000">
+    <link rel="stylesheet" href="../Assets/style.css">
+    <link rel="stylesheet" href="./style.css">
+    <script src="../Assets/visitor-map.js" defer></script>
+</head>
+
+<body>
+    <header class="visitors-header">
+        <a href="../index.html#contact">Back to portfolio</a>
+    </header>
+
+    <main class="visitors">
+        <h1>Who visited my portfolio?</h1>
+        <p id="visitors-status" class="visitors-status" role="status">Loading the map...</p>
+
+        <!-- Filled in by Assets/visitor-map.js -->
+        <div id="visitor-map" hidden>
+            <dl class="totals">
+                <div><dt>Visitors</dt><dd data-total="visitors"></dd></div>
+                <div><dt>Countries</dt><dd data-total="countries"></dd></div>
+                <div><dt>Page views</dt><dd data-total="views"></dd></div>
+            </dl>
+            <div class="map-and-list">
+                <div class="map">
+                    <div class="map-drawing"></div>
+                    <p class="map-tip" aria-hidden="true" hidden></p>
+                </div>
+                <section class="countries" aria-labelledby="countries-title">
+                    <h2 id="countries-title">Visitors by country</h2>
+                    <ol></ol>
+                </section>
+            </div>
+        </div>
+
+        <section class="how" aria-labelledby="how-title">
+            <h2 id="how-title">How it works</h2>
+            <p>This counter is self-built, with no outside analytics service. Each visit goes to a small Cloudflare
+                Worker, which saves the country, the day, the page and the counts in a database. It uses no cookies and
+                stores no IP addresses. Each browser counts as one visitor per day.</p>
+            <p>Playwright tests check the counting and the map on every change. <a
+                    href="https://github.com/21Ezza/ezananda-portfolio/blob/main/tests/portfolio.spec.ts"
+                    target="_blank" rel="noopener noreferrer">Read the tests on GitHub</a></p>
+        </section>
+    </main>
+</body>
+
+</html>

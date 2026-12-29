@@ -13,7 +13,7 @@
      08 · Projects
      09 · Two-column cards (certificates & courses)
      10 · Contact
-     10b · Visitor map
+     10b · Visitor link
      11 · Footer & back-to-top
      12 · Modals, galleries & lightbox
      13 · Animations
@@ -1031,64 +1031,34 @@ body {
     font-weight: 600;
 }
 
-/* ============================ 10b · Visitor map =========================== */
+/* =========================== 10b · Visitor link =========================== */
 
-.visitor-map {
-    position: relative;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 40px 20px 10px;
-    text-align: center;
-}
-
-.visitor-map h2 {
-    font-size: 1.5rem;
-    margin-bottom: 20px;
-}
-
-.visitor-map svg {
+.visitor-link {
     display: block;
-    width: 100%;
-    height: auto;
+    width: fit-content;
+    margin: 30px auto 0;
+    padding: 10px 20px;
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 15px;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color .3s;
 }
 
-.visitor-map path {
-    fill: #2b3138;
-    stroke: var(--bg);
-    stroke-width: .6;
+.visitor-link[hidden] {
+    display: none;
 }
 
-.visitor-map path.visited {
-    fill: var(--accent);
+.visitor-link:hover {
+    background: var(--accent-soft);
 }
 
-.visitor-map path:hover {
-    stroke: var(--text);
-}
-
-.visitor-map-top {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 24px;
-    margin-top: 16px;
-    font-weight: 400;
-}
-
-.visitor-map-top b {
+.visitor-link b {
+    margin-left: 8px;
     color: var(--accent);
-}
-
-.visitor-map-tip {
-    position: absolute;
-    padding: 5px 10px;
-    border-radius: 6px;
-    background: var(--text);
-    color: var(--on-accent);
-    font-size: 14px;
-    white-space: nowrap;
-    pointer-events: none;
+    font-weight: 600;
 }
 
 /* ======================= 11 · Footer & back-to-top ======================== */
