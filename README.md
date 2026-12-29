@@ -39,7 +39,7 @@ npx serve .
 npx http-server -p 8080
 ```
 
-Then open the printed URL. (Opening `index.html` straight from disk also works.)
+Then open the printed URL. (Opening `index.html` straight from disk also works, but the links to the game and the visitor page need a server.)
 
 ## Test
 
