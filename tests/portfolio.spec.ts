@@ -47,6 +47,18 @@ test("the visitor page says so when the counter can't be reached", async ({ page
     await expect(page.getByRole("status")).toHaveText("The map can't load right now. Please try again later.");
 });
 
+for (const [old, short] of [
+    ["/index.html#contact", "/#contact"],
+    ["/visitors/index.html", "/visitors/"],
+    ["/bug-hunt/index.html?fixed=1", "/bug-hunt/?fixed=1"],
+]) {
+    test(`the old link ${old} shows the short address`, async ({ page, baseURL }) => {
+        await page.route("https://portfolio-tracker.*/**", (route) => route.abort());
+        await page.goto(old);
+        await expect(page).toHaveURL(baseURL + short);
+    });
+}
+
 test("the Buggy Mart card opens the game", async ({ page }) => {
     await openWith(page, 0);
     await page.locator(".row", { hasText: "Buggy Mart" }).hover();

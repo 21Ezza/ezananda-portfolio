@@ -5,6 +5,11 @@
     const API = "https://portfolio-tracker.zarunda21.workers.dev";
     const LIVE_HOST = "21ezza.github.io";
 
+    // Old links end in index.html: show the short address instead (files opened from disk keep it)
+    if (location.protocol !== "file:" && location.pathname.endsWith("/index.html")) {
+        history.replaceState(null, "", location.pathname.slice(0, -"index.html".length) + location.search + location.hash);
+    }
+
     /* ---------- Count the visit (one visitor per browser per day) ---------- */
 
     async function send(event) {
