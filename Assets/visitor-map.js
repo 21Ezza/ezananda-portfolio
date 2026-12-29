@@ -4,7 +4,7 @@
 (() => {
     const API = "https://portfolio-tracker.zarunda21.workers.dev";
     const LIVE_HOST = "21ezza.github.io";
-    const MIN_COUNTRIES = 5; // the map stays hidden until this many countries have visited
+    const MIN_COUNTRIES = 1; // the map stays hidden until this many countries have visited
 
     /* ---------- Count the visit (one visitor per browser per day) ---------- */
 
@@ -73,7 +73,7 @@
         });
 
         const names = new Intl.DisplayNames(["en"], { type: "region" });
-        box.querySelector("h2").textContent = `${plural(total, "visitor", "visitors")} from ${list.length} countries`;
+        box.querySelector("h2").textContent = `${plural(total, "visitor", "visitors")} from ${plural(list.length, "country", "countries")}`;
         box.querySelector(".visitor-map-top").replaceChildren(...list.slice(0, 5).map((c) => {
             const item = document.createElement("li");
             const count = document.createElement("b");

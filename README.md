@@ -78,7 +78,7 @@ npx sharp-cli resize 1200 -i screenshot.png -o Assets/Images/ --format jpeg --qu
 
 `Assets/visitor-map.js` sends one hit per page view to a small Cloudflare Worker, which stores only the
 country, day, page and counts. It uses no cookies and stores no IP addresses. Visits are counted only on
-the live site, and the map stays hidden until people from 5 countries have visited.
+the live site, and the map stays hidden until there is a visitor to show.
 
 ## Contact form
 
