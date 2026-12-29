@@ -3,31 +3,48 @@ import { test, expect, type Page } from "@playwright/test";
 // Made-up numbers: these tests never call the real tracker
 const VISITS = [["ID", 40], ["NZ", 12], ["AU", 9], ["US", 5], ["SG", 2], ["DE", 1]] as const;
 
-async function openWith(page: Page, count: number) {
-    const countries = VISITS.slice(0, count).map(([country, visitors]) => ({ country, visitors }));
+async function openWith(page: Page, count: number, path = "/") {
+    const countries = VISITS.slice(0, count).map(([country, visitors]) => ({ country, visitors, views: visitors * 2 }));
     await page.route("https://portfolio-tracker.*/**", (route) =>
         route.fulfill({ json: { countries }, headers: { "Access-Control-Allow-Origin": "*" } }));
     const answered = page.waitForResponse("**/countries");
-    await page.goto("/");
+    await page.goto(path);
     await answered;
 }
 
-test("the map shows visitors for each country", async ({ page }) => {
+test("the portfolio links to the visitor page", async ({ page }) => {
     await openWith(page, 6);
-    await expect(page.getByRole("heading", { name: "69 visitors from 6 countries" })).toBeVisible();
-    await expect(page.locator("#visitor-map path.visited")).not.toHaveCount(0);
-    await page.locator('#visitor-map path[data-cc="AU"]').hover();
-    await expect(page.locator(".visitor-map-tip")).toHaveText("Australia: 9 visitors");
+    await page.getByRole("link", { name: "69 visitors from 6 countries See the map" }).click();
+    await expect(page.getByRole("heading", { name: "Who visited my portfolio?" })).toBeVisible();
+    await page.getByRole("link", { name: "Back to portfolio" }).click();
+    await expect(page.locator("#contact")).toBeInViewport();
 });
 
-test("the map shows with a single country", async ({ page }) => {
+test("the link says 1 country when there is only one", async ({ page }) => {
     await openWith(page, 1);
-    await expect(page.getByRole("heading", { name: "40 visitors from 1 country" })).toBeVisible();
+    await expect(page.locator("#visitor-link")).toContainText("40 visitors from 1 country");
 });
 
-test("the map stays hidden with no visitors", async ({ page }) => {
+test("the link stays hidden with no visitors", async ({ page }) => {
     await openWith(page, 0);
-    await expect(page.locator("#visitor-map")).toBeHidden();
+    await expect(page.locator("#visitor-link")).toBeHidden();
+});
+
+test("the visitor page shows the totals, the map and every country", async ({ page }) => {
+    await openWith(page, 6, "/visitors/index.html");
+    await expect(page.locator(".totals dd")).toHaveText(["69", "6", "138"]);
+    await expect(page.locator(".countries li")).toHaveText([
+        "Indonesia40", "New Zealand12", "Australia9", "United States5", "Singapore2", "Germany1",
+    ]);
+    await expect(page.locator("path.visited")).not.toHaveCount(0);
+    await page.locator('path[data-cc="AU"]').hover();
+    await expect(page.locator(".map-tip")).toHaveText("Australia: 9 visitors");
+});
+
+test("the visitor page says so when the counter can't be reached", async ({ page }) => {
+    await page.route("https://portfolio-tracker.*/**", (route) => route.abort());
+    await page.goto("/visitors/index.html");
+    await expect(page.getByRole("status")).toHaveText("The map can't load right now. Please try again later.");
 });
 
 test("the Buggy Mart card opens the game", async ({ page }) => {
@@ -55,7 +72,7 @@ async function goLive(page: Page, online: () => boolean = () => true) {
 
 const LIVE = "https://21ezza.github.io/ezananda-portfolio/";
 
-for (const path of ["", "bug-hunt/index.html"]) {
+for (const path of ["", "bug-hunt/index.html", "visitors/index.html"]) {
     test(`a visit to /${path} on the live site is counted once`, async ({ page }) => {
         const hits = await goLive(page);
         await page.goto(LIVE + path);
