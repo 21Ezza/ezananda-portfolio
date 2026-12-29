@@ -1,4 +1,4 @@
-/* Counts visits and draws the visitor map above the footer.
+/* Counts visits (portfolio and Buggy Mart) and draws the visitor map above the footer.
    Data comes from a Cloudflare Worker. No cookies, no IP addresses stored. */
 
 (() => {
@@ -17,7 +17,13 @@
             isNew = localStorage.getItem(key) !== today;
             localStorage.setItem(key, today);
         } catch { /* storage blocked: count it as a new visitor */ }
-        navigator.sendBeacon(`${API}/hit`, JSON.stringify({ path: location.pathname, event, isNew }));
+        // keepalive lets the request finish when the visitor leaves the page right away
+        fetch(`${API}/hit`, {
+            method: "POST",
+            body: JSON.stringify({ path: location.pathname, event, isNew }),
+            keepalive: true,
+            credentials: "omit",
+        }).catch(() => { /* offline or blocked: skip this visit */ });
     }
 
     send("view");
