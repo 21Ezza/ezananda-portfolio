@@ -254,4 +254,4 @@ contactForm.addEventListener("submit", (event) => {
 
 /* ---------- Footer year ---------- */
 
-document.getElementById("footer-year").textContent = new Date().getFullYear();
+document.getElementById("footer-year").textContent = Math.max(2027, new Date().getFullYear());

@@ -31,7 +31,7 @@ test("the link stays hidden with no visitors", async ({ page }) => {
 });
 
 test("the visitor page shows the totals, the map and every country", async ({ page }) => {
-    await openWith(page, 6, "/visitors/index.html");
+    await openWith(page, 6, "/visitors/");
     await expect(page.locator(".totals dd")).toHaveText(["69", "6", "138"]);
     await expect(page.locator(".countries li")).toHaveText([
         "Indonesia40", "New Zealand12", "Australia9", "United States5", "Singapore2", "Germany1",
@@ -43,7 +43,7 @@ test("the visitor page shows the totals, the map and every country", async ({ pa
 
 test("the visitor page says so when the counter can't be reached", async ({ page }) => {
     await page.route("https://portfolio-tracker.*/**", (route) => route.abort());
-    await page.goto("/visitors/index.html");
+    await page.goto("/visitors/");
     await expect(page.getByRole("status")).toHaveText("The map can't load right now. Please try again later.");
 });
 
@@ -72,7 +72,7 @@ async function goLive(page: Page, online: () => boolean = () => true) {
 
 const LIVE = "https://21ezza.github.io/ezananda-portfolio/";
 
-for (const path of ["", "bug-hunt/index.html", "visitors/index.html"]) {
+for (const path of ["", "bug-hunt/", "visitors/"]) {
     test(`a visit to /${path} on the live site is counted once`, async ({ page }) => {
         const hits = await goLive(page);
         await page.goto(LIVE + path);
